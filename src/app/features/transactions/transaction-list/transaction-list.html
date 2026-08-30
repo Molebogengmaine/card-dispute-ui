@@ -1,0 +1,132 @@
+<div class="section-header">
+
+  <div>
+
+    <h2>
+      Recent Transactions
+    </h2>
+
+    <p>
+      Select a transaction you would like to dispute.
+    </p>
+
+  </div>
+
+</div>
+
+<div
+
+  class="transaction-card"
+  *ngFor="let transaction of transactions">
+
+  <div class="transaction-main">
+
+    <div class="merchant-icon">
+
+      {{ transaction.merchant.charAt(0) }}
+
+    </div>
+
+
+    <div class="transaction-details">
+
+      <strong>
+        {{ transaction.merchant }}
+      </strong>
+
+      <span>
+        {{ transaction.transactionDate | date:'medium' }}
+      </span>
+
+      <span class="status">
+        {{ transaction.status }}
+      </span>
+
+    </div>
+
+  </div>
+
+
+  <div class="transaction-actions">
+
+    <strong class="amount">
+
+      {{ transaction.currency }}
+
+      {{ transaction.amount | number:'1.2-2' }}
+
+    </strong>
+
+
+    <button
+      type="button"
+      class="primary-button"
+      [disabled]="hasActiveDispute(transaction.id)"
+      (click)="selectTransaction(transaction)">
+
+      {{
+        hasActiveDispute(transaction.id)
+          ? 'Dispute under review'
+          : 'Dispute'
+      }}
+
+    </button>
+
+  </div>
+
+</div>
+
+
+<p
+  class="empty-state"
+  *ngIf="transactions.length === 0">
+
+  No transactions found.
+
+</p>
+
+
+<div
+  class="pagination"
+  *ngIf="totalPages > 1">
+
+  <button
+    type="button"
+    class="pagination-button"
+    [disabled]="currentPage === 0"
+    (click)="previousPage()">
+
+    Previous
+
+  </button>
+
+
+  <span class="page-info">
+
+    Page
+    {{ currentPage + 1 }}
+    of
+    {{ totalPages }}
+
+  </span>
+
+
+  <button
+    type="button"
+    class="pagination-button"
+    [disabled]="currentPage === totalPages - 1"
+    (click)="nextPage()">
+
+    Next
+
+  </button>
+
+</div>
+
+
+<app-dispute-form
+  *ngIf="selectedTransaction"
+  [transaction]="selectedTransaction!"
+  (cancel)="closeDisputeForm()"
+  (submitted)="closeDisputeForm()">
+</app-dispute-form>

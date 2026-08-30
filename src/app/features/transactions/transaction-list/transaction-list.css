@@ -1,0 +1,175 @@
+.section-header {
+  margin-bottom: 22px;
+}
+
+.section-header h2 {
+  margin: 0;
+  color: #003b70;
+  font-size: 21px;
+}
+
+.section-header p {
+  margin: 6px 0 0;
+  color: #74808d;
+  font-size: 14px;
+}
+
+.transaction-card {
+  padding: 18px 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  border-bottom: 1px solid #edf0f3;
+}
+
+.transaction-card:last-of-type {
+  border-bottom: none;
+}
+
+.transaction-main {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.merchant-icon {
+  width: 44px;
+  height: 44px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #eaf3fa;
+  color: #003b70;
+
+  font-weight: 800;
+}
+
+.transaction-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.transaction-details strong {
+  font-size: 15px;
+  color: #1e2b37;
+}
+
+.transaction-details span {
+  color: #7a8692;
+  font-size: 12px;
+}
+
+.status {
+  width: fit-content;
+
+  padding: 3px 7px;
+  border-radius: 10px;
+
+  background: #edf7f1;
+  color: #168149 !important;
+
+  font-size: 10px !important;
+  font-weight: 700;
+}
+
+.transaction-actions {
+  display: flex;
+  align-items: flex-end;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.amount {
+  color: #003b70;
+  font-size: 16px;
+}
+
+.primary-button {
+  border: none;
+  border-radius: 7px;
+
+  padding: 9px 16px;
+
+  background: #e41e2b;
+  color: white;
+
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.primary-button:hover {
+  opacity: 0.9;
+}
+
+.empty-state {
+  color: #7a8692;
+}
+
+.primary-button:disabled {
+  background: #d7dce1;
+  color: #7d8790;
+
+  cursor: not-allowed;
+
+  opacity: 1;
+}
+
+.primary-button:disabled:hover {
+  background: #d7dce1;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 18px;
+
+  margin-top: 24px;
+  padding-top: 20px;
+
+  border-top: 1px solid #edf0f3;
+}
+
+.page-info {
+  color: #65717c;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pagination-button {
+  min-width: 95px;
+
+  padding: 9px 15px;
+
+  border: 1px solid #003b70;
+  border-radius: 7px;
+
+  background: white;
+  color: #003b70;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.pagination-button:hover:not(:disabled) {
+  background: #f1f6fa;
+}
+
+.pagination-button:disabled {
+  border-color: #d6dce1;
+  color: #a2abb3;
+
+  cursor: not-allowed;
+}

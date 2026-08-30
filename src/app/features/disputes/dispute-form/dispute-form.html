@@ -1,0 +1,147 @@
+<section class="dispute-form">
+
+  <div class="form-header">
+    <div>
+      <p class="eyebrow">CARD DISPUTE</p>
+      <h2>Dispute Transaction</h2>
+      <p class="subtitle">
+        Tell us what went wrong with this transaction.
+      </p>
+    </div>
+  </div>
+
+  <div class="transaction-summary">
+
+    <div>
+      <span class="summary-label">Merchant</span>
+      <strong>{{ transaction.merchant }}</strong>
+    </div>
+
+    <div>
+      <span class="summary-label">Amount</span>
+      <strong>
+        {{ transaction.currency }}
+        {{ transaction.amount | number:'1.2-2' }}
+      </strong>
+    </div>
+
+    <div>
+      <span class="summary-label">Transaction date</span>
+      <strong>
+        {{ transaction.transactionDate | date:'mediumDate' }}
+      </strong>
+    </div>
+
+  </div>
+
+  <form
+    [formGroup]="disputeForm"
+    (ngSubmit)="submit()">
+
+    <div class="form-group">
+
+      <label for="reason">
+        Reason for dispute
+        <span class="required">*</span>
+      </label>
+
+      <select
+        id="reason"
+        formControlName="reason"
+        [class.invalid]="
+          disputeForm.controls.reason.invalid &&
+          disputeForm.controls.reason.touched
+        ">
+
+        <option value="">
+          Select a reason
+        </option>
+
+        <option value="CARD_STOLEN">
+          Card stolen
+        </option>
+
+        <option value="INCORRECT_AMOUNT">
+          Incorrect amount
+        </option>
+
+        <option value="DUPLICATE_TRANSACTION">
+          Duplicate transaction
+        </option>
+
+        <option value="UNAUTHORISED_DEBIT_ORDER">
+          Unauthorised debit order
+        </option>
+
+      </select>
+
+      <small
+        class="validation-message"
+        *ngIf="
+          disputeForm.controls.reason.invalid &&
+          disputeForm.controls.reason.touched
+        ">
+        Please select a dispute reason.
+      </small>
+
+    </div>
+
+    <div class="form-group">
+
+      <label for="description">
+        Description
+        <span class="required">*</span>
+      </label>
+
+      <textarea
+        id="description"
+        rows="5"
+        maxlength="500"
+        formControlName="description"
+        placeholder="Please provide more details about what happened..."
+        [class.invalid]="
+          disputeForm.controls.description.invalid &&
+          disputeForm.controls.description.touched
+        ">
+      </textarea>
+
+      <div class="description-footer">
+
+        <small
+          class="validation-message"
+          *ngIf="
+            disputeForm.controls.description.invalid &&
+            disputeForm.controls.description.touched
+          ">
+          Please provide a description.
+        </small>
+
+        <small class="character-count">
+          {{ disputeForm.controls.description.value?.length || 0 }}/500
+        </small>
+
+      </div>
+
+    </div>
+
+    <div class="form-actions">
+
+      <button
+        type="button"
+        class="cancel-button"
+        (click)="close()">
+        Cancel
+      </button>
+
+      <button
+        type="submit"
+        class="submit-button"
+        [disabled]="disputeForm.invalid">
+        Submit dispute
+      </button>
+
+    </div>
+
+  </form>
+
+</section>

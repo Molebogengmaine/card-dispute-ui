@@ -1,0 +1,88 @@
+<div class="section-header">
+  <div>
+    <h2>My Disputes</h2>
+    <p>Track your submitted card disputes.</p>
+  </div>
+</div>
+
+<p *ngIf="loading">
+  Loading disputes...
+</p>
+
+<p
+  *ngIf="!loading && disputes.length === 0">
+  You have no disputes yet.
+</p>
+
+<p
+  class="error-message"
+  *ngIf="errorMessage">
+  {{ errorMessage }}
+</p>
+
+<p
+  class="empty-state"
+  *ngIf="!loading && disputes.length === 0">
+  You have no disputes yet.
+</p>
+
+<div
+  class="dispute-card"
+  *ngFor="let dispute of disputes">
+
+  <div class="dispute-top">
+
+    <div>
+      <strong class="merchant">
+        {{ dispute.merchant }}
+      </strong>
+
+      <p class="amount">
+        ZAR
+        {{ dispute.transactionAmount | number:'1.2-2' }}
+      </p>
+    </div>
+
+    <span
+      class="status-badge"
+      [class.review]="dispute.status === 'UNDER_REVIEW'"
+      [class.cancelled]="dispute.status === 'CANCELLED'"
+      [class.completed]="dispute.status === 'COMPLETED'">
+
+      {{
+        dispute.status === 'UNDER_REVIEW'
+          ? 'Under review'
+          : dispute.status
+      }}
+
+    </span>
+
+  </div>
+
+  <div class="dispute-details">
+
+    <p>
+      <span>Reason</span>
+      <strong>
+        {{ dispute.reason }}
+      </strong>
+    </p>
+
+    <p>
+      <span>Submitted</span>
+      <strong>
+        {{ dispute.createdAt | date:'mediumDate' }}
+      </strong>
+    </p>
+
+  </div>
+
+  <button
+    *ngIf="dispute.status === 'UNDER_REVIEW'"
+    type="button"
+    class="secondary-button"
+    (click)="cancelDispute(dispute)">
+    Cancel dispute
+  </button>
+
+</div>
